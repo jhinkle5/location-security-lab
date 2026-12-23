@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Security Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h1>Location Security Lab</h1>
+    <p>Authorized device testing</p>
+
+    <button onclick="getLocation()">Share My Location</button>
+
+    <pre id="result">Awaiting permission...</pre>
+
+    <script>
+        function getLocation() {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    document.getElementById("result").textContent =
+                        "Latitude: " + position.coords.latitude +
+                        "\nLongitude: " + position.coords.longitude +
+                        "\nAccuracy: " + position.coords.accuracy + " meters";
+                },
+                function(error) {
+                    document.getElementById("result").textContent =
+                        "Location unavailable: " + error.message;
+                }
+            );
+        }
+    </script>
+</body>
+</html>
